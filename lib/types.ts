@@ -44,6 +44,19 @@ export interface VerificationResult {
   completedAt: string
 }
 
+export type CredentialDocumentSource = 'photo' | 'camera' | 'document' | 'link'
+
+/** A user-supplied file stored in private blob storage. Only its hash is anchored to the ledger. */
+export interface CredentialDocument {
+  pathname: string
+  contentType: string
+  size: number
+  sha256: string
+  fileName: string
+  source: CredentialDocumentSource
+  sourceUrl?: string
+}
+
 export interface Credential {
   id: string
   type: CredentialType
@@ -56,6 +69,7 @@ export interface Credential {
   expiryDate?: string
   verificationUrl?: string
   fileName?: string
+  document?: CredentialDocument
   status: VerificationStatus
   verification?: VerificationResult
   /** Whether the credential has been anchored to the ledger. */
