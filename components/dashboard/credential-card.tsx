@@ -16,6 +16,7 @@ import { useAegis } from '@/lib/store'
 import { StatusBadge } from '@/components/status-badge'
 import { ZkBadge } from '@/components/zk-badge'
 import { HashChip } from '@/components/hash-chip'
+import { CredentialDocumentPreview } from '@/components/dashboard/credential-document-preview'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
@@ -56,6 +57,12 @@ export function CredentialCard({ credential }: { credential: Credential }) {
         </div>
         <StatusBadge status={credential.status} />
       </div>
+
+      {credential.document && (
+        <div className="border-t border-border/60 px-5 py-3">
+          <CredentialDocumentPreview document={credential.document} />
+        </div>
+      )}
 
       {v && (
         <div className="border-t border-border/60 px-5 py-3">

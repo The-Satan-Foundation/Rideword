@@ -32,6 +32,7 @@ import {
 import type {
   CompanionAccessEvent,
   Credential,
+  CredentialDocument,
   CredentialType,
   Identity,
   IncidentAttestation,
@@ -65,6 +66,7 @@ interface NewCredentialInput {
   expiryDate?: string
   verificationUrl?: string
   fileName?: string
+  document?: CredentialDocument
 }
 
 interface AegisContextValue extends AegisState {
@@ -295,6 +297,7 @@ export function AegisProvider({ children }: { children: React.ReactNode }) {
         expiryDate: input.expiryDate,
         verificationUrl: input.verificationUrl,
         fileName: input.fileName,
+        document: input.document,
         status: 'verifying',
         anchored: false,
         createdAt: now,
